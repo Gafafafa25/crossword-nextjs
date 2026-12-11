@@ -10,10 +10,40 @@ export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const [grid, setGrid] = useState<(string | null)[][]>(
         () => Array.from({length: 5}, () => Array(5).fill(null))
+        // () => Array.from({length: puzzle.rows}, () => Array(puzzle.cols).fill(null))
     )
     const [cursor, setCursor] = useState({r: 0, c: 0})
 
-    //размер и масштаб canvas
+    const [wordsGrid, setWordsGrid] = useState<(string | null)[][]>(
+        () => Array.from({length: 5}, () => Array(5).fill(null))
+        // () => Array.from({length: puzzle.rows}, () => Array(puzzle.cols).fill(null))
+    )
+
+
+//функция для генерации рандомной строки
+    const generateRandomPoint = (rows: number, cols: number, count: number) => {
+        const cells = []
+        const used = new Set<string>()
+
+        while (cells.length < count) {
+            const r = Math.floor(Math.random() * rows)
+            const c = Math.floor(Math.random() * cols)
+            const key = `${r}_${c}`
+
+            if (used.has(key)) continue
+            used.add(key)
+
+            //todo:
+            // const texts = []
+            //api
+            cells.push({r: r, c: c}) //todo: change
+            //
+        }
+        return cells //adds useState?
+    }
+
+
+    //размер и масштаб canvas todo: переписать ком
     useEffect(() => {
         const canvas = canvasRef.current
         if (!canvas) return
@@ -24,7 +54,8 @@ export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
         ctx.scale(dpr, dpr)
     }, [puzzle])
 
-    //перерисовка
+    //перерисовка todo: дописать ком
+
     useEffect(() => {
         const canvas = canvasRef.current
         if (!canvas) return
@@ -65,13 +96,51 @@ export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
         }
     }
 
-    const handleClick = (e: React.MouseEvent) => {
-        //todo:
+    const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+        const {r, c} = cellFromEvent(e)
 
+        if (r < puzzle.rows && c < puzzle.cols) setCursor({r, c})
     }
 
     const handleKey = (e: React.KeyboardEvent) => {
-        //todo:
+        // console.log("key ", e.key)
+
+        if (e.key.length === 1 && /[а-яё]/i.test(e.key)) { //todo: test UpperCase letters
+            const letter = e.key.toUpperCase()
+            // console.log(letter, " letter")
+
+            setGrid(prev =>
+                prev.map((row, ri) =>
+                    row.map((cell, ci) => ri === cursor.r && ci === cursor.c ? letter : cell
+                    )
+                )
+            )
+            //курсор двигаем от текущего значения
+            setCursor(prev => ({
+                    ...prev, c: prev.c + 1 < puzzle.cols ? prev.c + 1 : prev.c
+                })
+            )
+        } else if (e.key === "Backspace") {
+            setGrid(prev => prev.map((row, ri) =>
+                    row.map((cell, ci) =>
+                        ri === cursor.r && ci === cursor.c ? null : cell
+                    )
+                )
+            )
+        } else if (e.key === "ArrowRight") {
+
+            //ограничение курсора границами сетки
+
+            setCursor(prev => ({...prev, c: Math.min(prev.c + 1, puzzle.cols - 1)}))
+        } else if (e.key === "ArrowLeft") {
+            setCursor(prev => ({...prev, c: Math.min(prev.c - 1, 0)}))
+        } else if (e.key === "ArrowDown") {
+            setCursor(prev => ({...prev, r: Math.min(prev.r + 1, puzzle.rows - 1)}))
+        } else if (e.key === "ArrowUp") {
+            setCursor(prev => ({...prev, r: Math.min(prev.r - 1, 0)}))
+        }
+
+        //todo: test обработчики + понять как созранять и куда + функции для поиска слов в .txt
     }
 
     return (
