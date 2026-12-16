@@ -46,3 +46,7 @@ npx create-next-app@latest crossword-nextjs
 ```bash
 node scripts/split.js
 ```
+
+```bash
+git switch -c feature/crossword-generator
+```

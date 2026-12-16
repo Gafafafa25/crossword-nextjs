@@ -20,28 +20,6 @@ export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
     )
 
 
-//функция для генерации рандомной строки
-    const generateRandomPoint = (rows: number, cols: number, count: number) => {
-        const cells = []
-        const used = new Set<string>()
-
-        while (cells.length < count) {
-            const r = Math.floor(Math.random() * rows)
-            const c = Math.floor(Math.random() * cols)
-            const key = `${r}_${c}`
-
-            if (used.has(key)) continue
-            used.add(key)
-
-            //todo:
-            // const texts = []
-            //api
-            cells.push({r: r, c: c}) //todo: change
-            //
-        }
-        return cells //adds useState?
-    }
-
 
     //размер и масштаб canvas todo: переписать ком
     useEffect(() => {

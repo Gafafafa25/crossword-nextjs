@@ -3,8 +3,10 @@ export type Direction = "across" | "down"
 export interface Word {
     answer: string; //правильное слово
     clue: string; //подсказка
-    row: string; // number =>
-    col: string; //number =>
+    // row: string; // number =>
+    row: number; // number =>
+    col: number; //number =>
+    // col: string; //number =>
     direction: Direction;
 }
 
