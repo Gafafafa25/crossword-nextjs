@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {getDictionary, getWord, getWordsFileName} from "@/app/lib/dictionary";
+import {findWordIntersecting, getDictionary, getWord, getWordsFileName} from "@/app/lib/dictionary";
 
 
 describe("dictionary", () => {
@@ -25,5 +25,14 @@ describe("dictionary", () => {
         const word = getWord(dictionary)
         // console.log(word)
         expect(word)
+    })
+
+    it("returns the words with correct letter intersection", () => {
+        const exclude = new Set<string>()
+        const newFileName = getWordsFileName(2, 24)
+        const newDictionary = getDictionary(newFileName)
+        const words = findWordIntersecting(newDictionary, "а", 1, exclude, 2, 24)
+        console.log(words, "words")
+        expect(words)
     })
 })
