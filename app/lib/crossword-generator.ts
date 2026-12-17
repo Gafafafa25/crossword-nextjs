@@ -7,6 +7,10 @@ export function generateCrossword(grid: string[][] | null[][], rows: number, col
 
     const fileName = getWordsFileName(2, 24)
     const dictionary = getDictionary(fileName)
+    const word = getWord(dictionary)
+    if (word) usedWords.add(word)
+
+
 
     //todo: add function
     // const word = getWord(dictionary, 2, 24)

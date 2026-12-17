@@ -41,7 +41,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 npx create-next-app@latest crossword-nextjs
 ```
 
-## Run file
+## Before start
 
 ```bash
 node scripts/split.js
@@ -49,4 +49,12 @@ node scripts/split.js
 
 ```bash
 git switch -c feature/crossword-generator
+```
+
+```bash
+npm i -D vitest
+```
+
+```bash
+npm install -D vite-tsconfig-paths
 ```
