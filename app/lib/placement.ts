@@ -1,6 +1,34 @@
-import {Word} from "@/app/lib/types";
+import {Direction, Word} from "@/app/lib/types";
+
+
+export function createGrid(rows: number, cols: number) {
+    return Array.from({length: rows}, () => Array(cols).fill(null))
+}
 
 //функция для генерации рандомной строки => getFreeRandomPoint
+// export function generateRandomPoint(rows: number, cols: number, count: number) {
+//     //todo: if res <rows || res < cols
+//
+//     const cells = []
+//     const used = new Set<string>()
+//
+//     while (cells.length < count) {
+//         const r = Math.floor(Math.random() * rows)
+//         const c = Math.floor(Math.random() * cols)
+//         const key = `${r}_${c}`
+//
+//         if (used.has(key)) continue
+//         used.add(key)
+//
+//         //todo:
+//         // const texts = []
+//         //api
+//         cells.push({r: r, c: c}) //todo: change
+//         //
+//     }
+//     return cells //adds useState?
+// }
+
 export function generateRandomPoint(rows: number, cols: number, count: number) {
     //todo: if res <rows || res < cols
 
@@ -65,4 +93,7 @@ export function placeLetters(grid: string[][] | null[][], word: Word) {
     for (let i = 0; i < word.answer.length; i++) {
         grid[word.row + dirRow * i][word.col + dirCol * i] = word.answer[i]
     }
+
+    return grid //сразу менять на поле?
 }
+

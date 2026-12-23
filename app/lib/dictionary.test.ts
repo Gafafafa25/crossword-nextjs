@@ -32,7 +32,7 @@ describe("dictionary", () => {
         const newFileName = getWordsFileName(2, 24)
         const newDictionary = getDictionary(newFileName)
         const words = findWordIntersecting(newDictionary, "а", 1, exclude, 2, 24)
-        console.log(words, "words")
+        // console.log(words, "words")
         expect(words)
     })
 })

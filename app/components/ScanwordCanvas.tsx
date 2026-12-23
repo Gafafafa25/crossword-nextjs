@@ -1,24 +1,33 @@
 "use client"
 
 import {useEffect, useRef, useState} from "react";
-import {Puzzle} from "@/app/lib/types";
+import {Puzzle, Word} from "@/app/lib/types";
+import {createGrid} from "@/app/lib/placement";
+import {generateCrossword} from "@/app/lib/crossword-generator";
 
 const CELL = 44
 
 
-export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
+// export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
+export default function ScanwordCanvas({puzzle}: { puzzle: {crossword: (string | null)[][], rows: number, cols: number } }) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const [grid, setGrid] = useState<(string | null)[][]>(
-        () => Array.from({length: 5}, () => Array(5).fill(null))
+        // () => Array.from({length: 5}, () => Array(5).fill(null))
         // () => Array.from({length: puzzle.rows}, () => Array(puzzle.cols).fill(null))
+        // createGrid(puzzle.length, puzzle[0].length)
+        createGrid(puzzle.rows, puzzle.cols)
     )
     const [cursor, setCursor] = useState({r: 0, c: 0})
 
-    const [wordsGrid, setWordsGrid] = useState<(string | null)[][]>(
-        () => Array.from({length: 5}, () => Array(5).fill(null))
-        // () => Array.from({length: puzzle.rows}, () => Array(puzzle.cols).fill(null))
-    )
-
+    // const [wordsGrid, setWordsGrid] = useState<(string | null )[][] >(
+    //     // () => Array.from({length: 5}, () => Array(5).fill(null))
+    //     // () => Array.from({length: puzzle.rows}, () => Array(puzzle.cols).fill(null))
+    //     // createGrid(puzzle.rows, puzzle.cols)
+    //     // () => generateCrossword(puzzle.rows, puzzle.cols)
+    //   generateCrossword(puzzle.rows, puzzle.cols)
+    //   // generateCrossword(puzzle.rows, puzzle.cols)
+    //     // () => generateCrossword(puzzle.rows, puzzle.cols)!
+    // )
 
 
     //размер и масштаб canvas todo: переписать ком
@@ -120,6 +129,8 @@ export default function ScanwordCanvas({puzzle}: { puzzle: Puzzle }) {
 
         //todo: test обработчики + понять как созранять и куда + функции для поиска слов в .txt
     }
+
+    console.log(puzzle.crossword, " crossword")
 
     return (
         <canvas
