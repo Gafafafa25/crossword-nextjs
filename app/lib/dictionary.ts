@@ -8,7 +8,7 @@ export function parseDictionary(text: string): string[] {
 
 
 // export function getDictionary(fileName = "2+letters.txt") { //для значения по умолчанию
-export  function getDictionary(fileName: string) {
+export function getDictionary(fileName: string) {
 // export async function getDictionary(fileName: string) {
     const filePath = path.join(process.cwd(), "public/words", fileName) //проверить папку
     const text = fs.readFileSync(filePath, "utf8")

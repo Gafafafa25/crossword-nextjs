@@ -10,7 +10,7 @@ const emptyWord: Word = {
     direction: "across"
 }
 
-export  function generateCrossword(rows: number, cols: number) {
+export function generateCrossword(rows: number, cols: number) {
     let grid: string[][] | null[][] = createGrid(rows, cols)
     const placedWords: Word[] = []
     const usedWords = new Set<string>()
@@ -45,7 +45,7 @@ export  function generateCrossword(rows: number, cols: number) {
         let dictionaryWithIntersection: string[] = []
         let curCol = centerWord.col + i
 
-        while (attempts < maxAttempts || curCol < centerWord.answer.length) {
+        while (attempts < maxAttempts) { // || curCol < centerWord.answer.length
             attempts++
             // const fileName = getWordsFileName(2, 5) //rename fileWordsName
             const fileName = getWordsFileName(2, rows) //rename fileWordsName
